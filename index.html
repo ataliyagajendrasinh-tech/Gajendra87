@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gujju Gratuity Calculator | ગ્રેજ્યુઈટી કેલ્ક્યુલેટર - Gajendra Atariya</title>
+    <meta name="description" content="ગુજરાતીમાં ગ્રેજ્યુઈટીની ગણતરી કરવા માટેનું સરળ કેલ્ક્યુલેટર. Created by Gajendra Atariya.">
+    <meta name="keywords" content="Gratuity Calculator, Gujarat, Gajendra Atariya, Gratuity Formula, Calculator in Gujarati">
+    
+    <style>
+        :root { --primary-color: #2c3e50; --accent-color: #e67e22; --whatsapp-green: #25D366; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; margin: 0; display: flex; align-items: center; justify-content: center; min-height: 100vh; flex-direction: column; padding: 20px; }
+        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; border-top: 5px solid var(--accent-color); }
+        h2 { color: var(--primary-color); margin-bottom: 20px; font-size: 22px; }
+        .input-group { text-align: left; margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+        input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+        .calc-btn { width: 100%; padding: 15px; background: var(--accent-color); color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        .calc-btn:hover { background: #d35400; }
+        #result-box { margin-top: 25px; padding: 15px; border-radius: 8px; display: none; background: #fffaf0; border: 1px dashed var(--accent-color); }
+        .amount { font-size: 26px; color: #27ae60; font-weight: bold; margin-top: 10px; }
+        .share-btn { width: 100%; padding: 12px; background: var(--whatsapp-green); color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s; }
+        .share-btn:hover { background: #128C7E; }
+        .footer { margin-top: 20px; font-size: 14px; color: #7f8c8d; font-weight: 500; }
+        .footer span { color: var(--accent-color); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📊 Gujju Gratuity Calculator</h2>
+    
+    <div class="input-group">
+        <label>છેલ્લો બેઝિક પગાર + DA</label>
+        <input type="number" id="salary" placeholder="ઉદા. 30000">
+    </div>
+
+    <div class="input-group">
+        <label>કુલ નોકરીના વર્ષો</label>
+        <input type="number" id="years" placeholder="ઉદા. 15">
+    </div>
+
+    <button class="calc-btn" onclick="calculate()">ગણતરી કરો</button>
+
+    <div id="result-box">
+        <p id="msg" style="margin: 0; color: #666; font-weight: 500;"></p>
+        <div id="final-amount" class="amount"></div>
+        
+        <button class="share-btn" id="whatsappBtn" onclick="shareOnWhatsApp()">
+            📲 WhatsApp પર શેર કરો
+        </button>
+    </div>
+</div>
+
+<div class="footer">
+    Created with ❤️ by <span>Gajendra Atariya</span>
+</div>
+
+<script>
+    let globalTotal = 0;
+
+    function calculate() {
+        const salary = parseFloat(document.getElementById('salary').value);
+        const years = parseFloat(document.getElementById('years').value);
+        const resultBox = document.getElementById('result-box');
+        const msg = document.getElementById('msg');
+        const finalAmount = document.getElementById('final-amount');
+
+        if (!salary || !years) {
+            alert("મહેરબાની કરીને વિગતો ભરો.");
+            return;
+        }
+
+        resultBox.style.display = "block";
+
+        if (years < 4.8) {
+            msg.innerText = "ગ્રેજ્યુઈટી માટે ઓછામાં ઓછા ૫ વર્ષની સેવા હોવી જોઈએ.";
+            finalAmount.innerText = "";
+            document.getElementById('whatsappBtn').style.display = "none";
+        } else {
+            globalTotal = Math.round((salary * 15 * years) / 26);
+            msg.innerText = "તમારી અંદાજિત ગ્રેજ્યુઈટી રકમ:";
+            finalAmount.innerText = "₹ " + globalTotal.toLocaleString('en-IN');
+            document.getElementById('whatsappBtn').style.display = "flex";
+        }
+    }
+
+    function shareOnWhatsApp() {
+        const salary = document.getElementById('salary').value;
+        const years = document.getElementById('years').value;
+        const text = `*Gujju Gratuity Calculator*%0A%0A💰 પગાર: ₹${salary}%0A⏳ વર્ષ: ${years}%0A✅ *કુલ ગ્રેજ્યુઈટી: ₹${globalTotal.toLocaleString('en-IN')}*%0A%0A_Created by Gajendra Atariya_`;
+        window.open(`https://wa.me/?text=${text}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
